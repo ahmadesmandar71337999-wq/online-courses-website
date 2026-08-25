@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>All Users</title>
+  <link rel="stylesheet" href="./style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+</head>
+<body>
+  <header class="page-header">
+    <a href="../userPage/index.html" class="back-link" title="Back">&larr; Back</a>
+    <h1 class="page-title">All Users</h1>
+  </header>
+
+  <main class="page-container">
+    <section class="panel">
+      <div class="panel-header">
+        <h2 class="panel-title">Users</h2>
+      </div>
+
+      <div id="state" class="state" aria-live="polite">
+        <div class="loading" id="loading" style="display:none;">
+          <i class="fa-solid fa-spinner fa-spin"></i> Loading users...
+        </div>
+
+        <div class="error" id="error" style="display:none;"></div>
+      </div>
+
+      <div id="usersWrap" class="table-wrap" style="display:none;">
+        <table class="users-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Role</th>
+              <th class="actions-col">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="usersTbody">
+            <!-- rows injected here -->
+          </tbody>
+        </table>
+      </div>
+
+      <div id="empty" class="empty" style="display:none;">
+        No users found.
+      </div>
+    </section>
+  </main>
+
+  <script src="../public/assets/global.js"></script>
+  <script src="./main.js"></script>
+
+  <script>
+    // Ensure light/dark mode is applied for this page as well
+    (function () {
+      var body = document.body;
+      var savedMode = localStorage.getItem('mode');
+      if (savedMode === 'light') {
+        body.classList.add('light-mode');
+        body.classList.remove('dark-mode');
+      } else {
+        body.classList.add('dark-mode');
+        body.classList.remove('light-mode');
+      }
+    })();
+  </script>
+
+</body>
+</html>
+

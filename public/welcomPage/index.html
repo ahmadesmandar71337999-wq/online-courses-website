@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Courses - Welcome Landing Page</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<nav>
+        <div class="nav-container">
+            <div class="welcome">SkillGrid</div>
+            <button class="mobile-menu" aria-label="Toggle menu" title="Toggle mobile navigation menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <div class="nav-right">
+                <ul class="nav-links">
+                    
+                    <li><a class="home" href="../welcomPage/index.html" title="Welcome to Online Courses homepage">Home</a></li>
+                    <li><a class="courses" href="../coursesPage/index.html" title="Discover and browse all available courses">Courses</a></li>
+                    <li><a class="about" href="../aboutPage/index.html" title="Learn more about our platform and mission">About</a></li>
+                    <li><a class="summaries"  href="../summariesPage/index.html" title="View course summaries and key insights">Summaries</a></li>
+                    <li><a class="quiz" href="../quizPage/index.html" title="test your self">quiz</a></li>
+                </ul>
+                <div class="user-icon" title="User Dashboard">
+                    👤
+                </div>
+
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <h1>Empower Your Learning Journey</h1>
+        <p>Access curated educational content, track your progress, and achieve your academic and professional goals</p>
+        <p>Grow your skills and unlock new oppertunities</p>
+        
+        <div class="cta-buttons">
+            <div class="welcome-auth" id="welcomeAuth">
+                <button class="cta-btn login-btn" id="loginBtn">Login</button>
+                <button class="cta-btn signup-btn" id="signupBtn">Signup</button>
+            </div>
+
+            <div class="welcome-loggedin hidden" id="welcomeLoggedIn">
+                <div class="welcome-message" id="welcomeMessage">Welcome back!</div>
+                <div class="loggedin-links">
+                    <a class="cta-btn summaries-link" href="../summariesPage/index.html">Summaries</a>
+                    <a class="cta-btn courses-link" href="../coursesPage/index.html">Courses</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <script src="../assets/global.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>

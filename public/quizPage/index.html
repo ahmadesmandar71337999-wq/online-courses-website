@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Courses - Welcome Landing Page</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav>
+        <div class="nav-container">
+            <div class="welcome">SkillGrid</div>
+            <button class="mobile-menu" aria-label="Toggle menu" title="Toggle mobile navigation menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <div class="nav-right">
+                <ul class="nav-links">
+                    
+                    <li><a class="home" href="../welcomPage/index.html" title="Welcome to Online Courses homepage">Home</a></li>
+                    <li><a class="courses" href="../coursesPage/index.html" title="Discover and browse all available courses">Courses</a></li>
+                    <li><a class="about" href="../aboutPage/index.html" title="Learn more about our platform and mission">About</a></li>
+                    <li><a class="summaries"  href="../summariesPage/index.html" title="View course summaries and key insights">Summaries</a></li>
+                    <li><a class="quiz" href="../quizPage/index.html" title="test your self">quiz</a></li>
+                </ul>
+                <div class="user-icon" title="User Dashboard">
+                    <a href="../userPage/index.html" style="text-decoration: none;">👤</a>
+                </div>
+
+            </div>
+        </div>
+    </nav>
+    <div class="hight">
+        <h1>t</h1>
+    </div>
+
+
+<!-- Quizzes Section & Auth Message Container -->
+<section class="quizzes-section">
+
+  <!-- Quizzes Grid (Visible only for authenticated users) -->
+  <div class="cards-grid " id="quizzes-grid" >
+    <!-- Your Quiz Cards (Python, Java, etc.) -->
+     <div class="quiz-container">
+  <!-- HTML Quiz -->
+  <div class="quiz-card">
+    <div class="card-badge">Web</div>
+    <div class="card-icon">
+      <i class="fab fa-html5"></i>
+    </div>
+    <h3>HTML5 Quiz</h3>
+    <p>Test your knowledge of web structure and essential HTML elements.</p>
+    <div class="card-info">
+      <span><i class="far fa-question-circle"></i> 10 Questions</span>
+      <span><i class="far fa-clock"></i> 15 Mins</span>
+    </div>
+    <a href="./html_quiz/index.html" class="quiz-btn">Start Quiz</a>
+  </div>
+
+  <!-- CSS Quiz -->
+  <div class="quiz-card">
+    <div class="card-badge">Web</div>
+    <div class="card-icon">
+      <i class="fab fa-css3-alt"></i>
+    </div>
+    <h3>CSS3 Quiz</h3>
+    <p>Challenge your styling skills, Flexbox, Grid, and responsive design.</p>
+    <div class="card-info">
+      <span><i class="far fa-question-circle"></i> 10 Questions</span>
+      <span><i class="far fa-clock"></i> 15 Mins</span>
+    </div>
+    <a href="./css-quiz/index.html" class="quiz-btn">Start Quiz</a>
+  </div>
+
+  <!-- JavaScript Quiz -->
+  <div class="quiz-card">
+    <div class="card-badge">Scripting</div>
+    <div class="card-icon">
+      <i class="fab fa-js"></i>
+    </div>
+    <h3>JavaScript Quiz</h3>
+    <p>Test your dynamic scripting, ES6+ features, and core concepts.</p>
+    <div class="card-info">
+      <span><i class="far fa-question-circle"></i> 15 Questions</span>
+      <span><i class="far fa-clock"></i> 15 Mins</span>
+    </div>
+    <a href="./javascript_quiz/index.html" class="quiz-btn">Start Quiz</a>
+  </div>
+
+  <!-- C# Quiz -->
+  <div class="quiz-card">
+    <div class="card-badge">OOP</div>
+    <div class="card-icon">
+      <i class="fas fa-code"></i>
+    </div>
+    <h3>C# Quiz</h3>
+    <p>Assess your understanding of object-oriented concepts and .NET framework.</p>
+    <div class="card-info">
+      <span><i class="far fa-question-circle"></i> 12 Questions</span>
+      <span><i class="far fa-clock"></i> 12 Mins</span>
+    </div>
+    <a href="./c%23_quiz/index.html" class="quiz-btn">Start Quiz</a>
+  </div>
+
+  <!-- C++ Quiz -->
+  <div class="quiz-card">
+    <div class="card-badge">Systems</div>
+    <div class="card-icon">
+      <i class="fas fa-terminal"></i>
+    </div>
+    <h3>C++ Quiz</h3>
+    <p>Validate your knowledge of pointers, memory management, and OOP.</p>
+    <div class="card-info">
+      <span><i class="far fa-question-circle"></i> 12 Questions</span>
+      <span><i class="far fa-clock"></i> 12 Mins</span>
+    </div>
+    <a href="./c%2B%2B_quiz/index.html" class="quiz-btn">Start Quiz</a>
+  </div>
+
+  <!-- Java Quiz -->
+  <div class="quiz-card">
+    <div class="card-badge">OOP</div>
+    <div class="card-icon">
+      <i class="fab fa-java"></i>
+    </div>
+    <h3>Java Quiz</h3>
+    <p>Test your skills in Java objects, inheritance, and JVM architecture.</p>
+    <div class="card-info">
+      <span><i class="far fa-question-circle"></i> 15 Questions</span>
+      <span><i class="far fa-clock"></i> 15 Mins</span>
+    </div>
+    <a href="./java_quiz/index.html" class="quiz-btn">Start Quiz</a>
+  </div>
+
+  <!-- Python Quiz -->
+  <div class="quiz-card">
+    <div class="card-badge">General</div>
+    <div class="card-icon">
+      <i class="fab fa-python"></i>
+    </div>
+    <h3>Python Quiz</h3>
+    <p>Test your grasp on data structures, functions, and Pythonic code.</p>
+    <div class="card-info">
+      <span><i class="far fa-question-circle"></i> 10 Questions</span>
+      <span><i class="far fa-clock"></i> 10 Mins</span>
+    </div>
+    <a href="./python_quiz/index.html" class="quiz-btn">Start Quiz</a>
+  </div>
+</div>
+</div>
+</section>
+
+    <script src="../assets/global.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Signup - Programming Online Courses</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <div class="welcome">SkillGrid</div>
+            <button class="mobile-menu" aria-label="Toggle menu" title="Toggle mobile navigation menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <div class="nav-right">
+                <ul class="nav-links">
+
+                    <li><a href="../welcomPage/index.html" title="Welcome to Online Courses homepage">Home</a></li>
+                    <li><a href="../coursesPage/index.html" title="Discover and browse all available courses">Courses</a></li>
+                    <li><a href="../aboutPage/index.html" title="Learn more about our platform and mission">About</a></li>
+                    <li><a href="../summariesPage/index.html" title="View course summaries and key insights">Summaries</a></li>
+                    <li><a class="quiz" href="../quizPage/index.html" title="test your self">quiz</a></li>
+                </ul>
+<div class="user-icon" title="User Dashboard">
+                    👤
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="signup-container">
+        <div id="signupToast" class="toast" role="status" aria-live="polite"></div>
+        <div class="signup-card">
+            <h1>Sign Up</h1>
+            <form id="signupForm">
+                <div class="input-group">
+                    <label for="firstName">First Name</label>
+                    <input type="text" id="firstName" name="firstName" required placeholder="Enter your first name">
+                </div>
+                <div class="input-group">
+                    <label for="lastName">Last Name</label>
+                    <input type="text" id="lastName" name="lastName" required placeholder="Enter your last name">
+                </div>
+                <div class="input-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required placeholder="Enter your email">
+                </div>
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required placeholder="Enter your password">
+                </div>
+                <div class="input-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <input type="password" id="confirmPassword" name="confirmPassword" required placeholder="Confirm your password">
+                </div>
+                <button type="submit" class="signup-btn">Sign Up</button>
+                <p class="login-link">Already have an account? <a href="../loginPage/index.html">Login</a></p>
+            </form>
+        </div>
+    </main>
+
+    <script src="../assets/global.js"></script>
+    <script src="../assets/user-nav-handler.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>

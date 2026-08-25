@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard - Online Courses</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- No navbar as per requirements -->
+    <header class="dashboard-header">
+        <button class="back-btn" id="backBtn" aria-label="Go back to home">
+            <i class="fas fa-arrow-left"></i> Back
+        </button>
+        <h1 class="page_title">User Info</h1>
+        <button class="mode-toggle" id="modeToggle" aria-label="Toggle theme">🌙</button>
+    </header>
+
+    <main class="container">
+        <!-- User Information Section -->
+        <section class="dashboard-section">
+            <h2 id="userInfoTitle"><i class="fas fa-user" id="userInfoTitleIcon"></i> <span id="userInfoTitleText">User Information</span></h2>
+            <div class="user-info-card" id="userInfoDisplay">
+
+                <div class="user-avatar" id="userAvatar">👤</div>
+                <div class="user-details">
+                    <h3 id="userName">ahmad es</h3>
+                    <p id="userEmail">ahmad14@gmail.com</p>
+                </div>
+                
+            </div>
+        </section>
+
+
+        <!-- Favorite Summaries Section -->
+        <section class="dashboard-section">
+            <h2><i class="fas fa-star"></i> Favorite Summaries</h2>
+            <div class="summaries_container" id="favoritesContainer"></div>
+        </section>
+
+        <!-- Settings Section -->
+        <section class="dashboard-section">
+            <h2><i class="fas fa-cog"></i> Settings</h2>
+            <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin-bottom: 1rem;">
+                <button type="button" class="toggle-btn edit-change" id="toggleEditNameBtn">
+                    <i class="fas fa-user-edit"></i> Edit Name
+                </button>
+
+                <button class="toggle-btn edit-change" id="toggleSettingsBtn"><i class="fas fa-lock"></i> Change Password</button>
+
+            </div>
+
+
+            <form class="edit-form hidden" id="editNameForm">
+                <h3 class="verify-admin-title" style="margin-top: 0;">
+                    <i class="fas fa-user-edit"></i> Edit Name
+                </h3>
+
+                <label class="form-label" for="firstName">First Name <span class="required">*</span></label>
+                <input class="form-input" type="text" id="firstName" name="firstName" placeholder="First Name" autocomplete="given-name" required />
+
+                <label class="form-label" for="lastName">Last Name <span class="required">*</span></label>
+                <input class="form-input" type="text" id="lastName" name="lastName" placeholder="Last Name" autocomplete="family-name" required />
+
+                <div class="field-error" id="editNameError" aria-live="polite"></div>
+                <div class="verify-admin-success" id="editNameSuccess" aria-live="polite"></div>
+
+                <div class="verify-admin-actions" style="margin-top: 0.5rem;">
+                    <button type="submit" class="verify-admin-submit" style="margin-bottom:0;">Save</button>
+                    <button type="button" class="cancel-btn" id="cancelEditNameBtn">Cancel</button>
+                </div>
+            </form>
+
+            <form class="edit-form hidden" id="changePasswordForm">
+
+                <input type="password" id="currentPw" placeholder="Current Password" required>
+                <div class="field-error" id="currentPwError" aria-live="polite"></div>
+
+                <input type="password" id="newPw" placeholder="New Password" required>
+                <div class="field-error" id="newPwError" aria-live="polite"></div>
+
+                <input type="password" id="confirmPw" placeholder="Confirm New Password" required>
+                <div class="field-error" id="confirmPwError" aria-live="polite"></div>
+
+                <button type="submit">Update Password</button>
+                <button type="button" class="cancel-btn" id="cancelPwBtn">Cancel</button>
+            </form>
+
+            <button class="toggle-btn verify-admin-btn" id="verifyAdminBtn" type="button">Verify as Admin</button>
+
+            <button class="toggle-btn hidden" id="viewAllUsersBtn" type="button">
+                <i class="fas fa-users"></i> View All Users
+            </button>
+
+            <form class="edit-form hidden verify-admin-form" id="verifyAdminForm"> 
+
+                <h3 class="verify-admin-title"><i class="fas fa-shield-alt"></i> Admin Verification</h3>
+                <input type="text" id="adminCode" placeholder="Enter admin code" autocomplete="one-time-code" required>
+                <div class="field-error" id="adminCodeError" aria-live="polite"></div>
+
+                <div class="verify-admin-actions">
+                    <button type="submit" class="verify-admin-submit">Verify</button>
+                    <button type="button" class="cancel-btn" id="cancelAdminVerifyBtn">Cancel</button>
+                </div>
+
+                <div class="verify-admin-success" id="adminVerifySuccess" aria-live="polite"></div>
+            </form>
+
+
+            <!-- Admin: Add Course -->
+            <button class="toggle-btn hidden" id="addCourseBtn" type="button">
+                <i class="fas fa-plus-circle"></i> Add Course
+            </button>
+
+            <!-- Admin: Add Summary -->
+            <button class="toggle-btn hidden" id="addSummaryBtn" type="button">
+                <i class="fas fa-plus-circle"></i> Add Summary
+            </button>
+
+            <!-- Add Summary Modal (Admin) -->
+            <div id="addSummaryModal" class="modal hidden" aria-hidden="true" role="dialog" aria-modal="true">
+                <div class="modal-overlay" data-close="true"></div>
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2>Add Summary</h2>
+                        <button class="modal-close-btn" type="button" aria-label="Close" data-close="true">✕</button>
+                    </div>
+
+                    <form id="addSummaryForm" class="modal-form">
+                        <label class="form-label" for="summaryName">Summary Name <span class="required">*</span></label>
+                        <input class="form-input" type="text" id="summaryName" name="summaryName" placeholder="summary name (title)" required />
+
+                        <label class="form-label" for="summaryPath">Path <span class="required">*</span></label>
+                        <input class="form-input" type="text" id="summaryPath" name="path" placeholder="summaries_files/pdf-name.pdf" required />
+
+                        <div class="modal-actions">
+                            <button class="modal-btn modal-btn-cancel" type="button" data-close="true">Cancel</button>
+                            <button class="modal-btn modal-btn-save" type="submit">Save</button>
+                        </div>
+
+                        <div class="field-error" id="addSummaryError" aria-live="polite"></div>
+                        <div class="verify-admin-success" id="addSummarySuccess" aria-live="polite"></div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Add Course Modal (Admin) -->
+
+            <div id="addCourseModal" class="modal hidden" aria-hidden="true" role="dialog" aria-modal="true">
+                <div class="modal-overlay" data-close="true"></div>
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2>Add Course</h2>
+                        <button class="modal-close-btn" type="button" aria-label="Close" data-close="true">✕</button>
+                    </div>
+
+                    <form id="addCourseForm" class="modal-form">
+                        <label class="form-label" for="addCourseTitle">Title <span class="required">*</span></label>
+                        <input class="form-input" type="text" id="addCourseTitle" name="title" required />
+
+                        <label class="form-label" for="addCourseDescription">Description <span class="required">*</span></label>
+                        <textarea class="form-textarea" id="addCourseDescription" name="description" rows="4" required></textarea>
+
+                        <label class="form-label" for="addCourseLink">Link <span class="required">*</span></label>
+                        <input class="form-input" type="url" id="addCourseLink" name="courseLink" placeholder="https://..." required />
+
+                        <div class="modal-actions">
+                            <button class="modal-btn modal-btn-cancel" type="button" data-close="true">Cancel</button>
+                            <button class="modal-btn modal-btn-save" type="submit">Add</button>
+                        </div>
+
+                        <div class="field-error" id="addCourseError" aria-live="polite"></div>
+                        <div class="verify-admin-success" id="addCourseSuccess" aria-live="polite"></div>
+                    </form>
+                </div>
+            </div>
+
+            <button class="toggle-btn verify-admin-btn hidden" id="generateAdminCodeBtn" type="button">
+                <i class="fas fa-key"></i> Generate Admin Code
+            </button>
+
+            <!-- Form to create a new admin code -->
+            <form class="edit-form hidden verify-admin-form" id="generateAdminCodeForm"> 
+                <h3 class="verify-admin-title"><i class="fas fa-shield-alt"></i> Generate Admin Code</h3>
+                <input type="text" id="newAdminCodeInput" placeholder="Enter new admin code to save" required>
+                <div class="field-error" id="newAdminCodeError" aria-live="polite"></div>
+
+                <div class="verify-admin-actions">
+                    <button type="submit" class="verify-admin-submit" id="saveAdminCodeSubmitBtn">Save Code</button>
+                    <button type="button" class="cancel-btn" id="cancelGenerateAdminCodeBtn">Cancel</button>
+                </div>
+
+                <div class="verify-admin-success" id="generateAdminCodeSuccess" aria-live="polite"></div>
+            </form>
+
+            <button class="logout-btn" id="logoutBtn" type="button">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </button>
+        </section>
+    </main>
+
+    <script src="../assets/global.js"></script>
+    <script src="./main.js"></script>
+</body>
+</html>
+

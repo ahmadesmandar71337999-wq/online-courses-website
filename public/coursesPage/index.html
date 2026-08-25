@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Courses - Courses Page</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav>
+        <div class="nav-container">
+            <div class="welcome">SkillGrid</div>
+            <button class="mobile-menu" aria-label="Toggle menu" title="Toggle mobile navigation menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <div class="nav-right">
+                <ul class="nav-links">
+                    <li><a href="../welcomPage/index.html" title="Welcome to Online Courses homepage">Home</a></li>
+                    <li><a href="../coursesPage/index.html" title="Discover and browse all available courses">Courses</a></li>
+                    <li><a href="../aboutPage/index.html" title="Learn more about our platform and mission">About</a></li>
+                    <li><a href="../summariesPage/index.html" title="View course summaries and key insights">Summaries</a></li>
+                    <li><a class="quiz" href="../quizPage/index.html" title="test your self">quiz</a></li>
+                </ul>
+                <div class="user-icon" title="User Dashboard">👤</div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="courses-wrapper">
+        <h1 class="page-title">Available Courses</h1>
+        <div id="coursesGrid" class="courses-grid" aria-live="polite"></div>
+    </main>
+
+    <!-- Edit modal (Admin) -->
+    <div id="editCourseModal" class="modal" aria-hidden="true">
+        <div class="modal-overlay" data-close="true"></div>
+        <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="editCourseModalTitle">
+            <div class="modal-header">
+                <h2 id="editCourseModalTitle">Edit Course</h2>
+                <button class="modal-close-btn" type="button" aria-label="Close" data-close="true">✕</button>
+            </div>
+
+            <form id="editCourseForm" class="modal-form">
+                <input type="hidden" name="courseId" id="editCourseId" />
+
+                <label class="form-label" for="editCourseTitle">Title <span class="required">*</span></label>
+                <input class="form-input" type="text" id="editCourseTitle" name="title" required />
+
+                <label class="form-label" for="editCourseDescription">Description <span class="required">*</span></label>
+                <textarea class="form-textarea" id="editCourseDescription" name="description" rows="4" required></textarea>
+
+                <label class="form-label" for="editCourseLink">Link <span class="required">*</span></label>
+                <input class="form-input" type="url" id="editCourseLink" name="courseLink" placeholder="https://..." required />
+
+
+                <div class="modal-actions">
+                    <button class="modal-btn modal-btn-cancel" type="button" data-close="true">Cancel</button>
+                    <button class="modal-btn modal-btn-save" type="submit">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Delete modal (Admin) -->
+    <div id="deleteCourseModal" class="modal" aria-hidden="true">
+        <div class="modal-overlay" data-close="true"></div>
+        <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="deleteCourseModalTitle">
+            <div class="modal-header">
+                <h2 id="deleteCourseModalTitle">Delete Course</h2>
+                <button class="modal-close-btn" type="button" aria-label="Close" data-close="true">✕</button>
+            </div>
+
+            <div class="delete-modal-body">
+                Are you sure you want to delete this course?
+            </div>
+
+            <form id="deleteCourseForm" class="modal-form">
+                <input type="hidden" id="deleteCourseId" name="courseId" />
+
+                <div class="modal-actions">
+                    <button class="modal-btn modal-btn-cancel" type="button" data-close="true">Cancel</button>
+                    <button class="modal-btn modal-btn-save" type="submit">Delete</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="../assets/global.js"></script>
+    <script src="../assets/user-nav-handler.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
+

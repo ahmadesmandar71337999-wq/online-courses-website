@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkillGrid - JavaScript Advanced Quiz</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="dark-mode">
+
+  <div class="quiz-wrapper">
+    <!-- Header Controls -->
+    <header class="quiz-header">
+      <a href="../index.html" class="back-btn"><i class="fas fa-arrow-left"></i> Back to Quizzes</a>
+      <h2>JavaScript Advanced Challenge</h2>
+      <div class="timer-box">
+        <i class="far fa-clock"></i>
+        <span id="timer">15:00</span>
+      </div>
+    </header>
+
+    <!-- Progress Indicator -->
+    <div class="progress-bar-container">
+      <div class="progress-bar" id="progress-bar"></div>
+    </div>
+
+    <!-- Quiz Main Card -->
+    <main class="quiz-card" id="quiz-card">
+      <div class="card-top">
+        <span class="question-counter" id="question-counter">Question 1 of 15</span>
+        <span class="difficulty-tag">Advanced</span>
+      </div>
+
+      <h3 class="question-text" id="question-text">Loading question...</h3>
+
+      <div class="options-list" id="options-container">
+        <!-- Dynamic Options Generated via JS -->
+      </div>
+
+      <footer class="card-footer">
+        <button id="next-btn" class="next-btn" disabled>Next Question <i class="fas fa-arrow-right"></i></button>
+      </footer>
+    </main>
+
+    <!-- Results Screen -->
+    <div class="results-screen hidden" id="results-screen">
+      <div class="results-card">
+        <i class="fas fa-trophy result-icon"></i>
+        <h2>Quiz Completed!</h2>
+        <p class="score-text">Your Final Score: <span id="final-score">0</span> / 15</p>
+        <p id="feedback-text" class="feedback-text"></p>
+        <a href="../index.html" class="action-btn">Return to Quiz Dashboard</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>
